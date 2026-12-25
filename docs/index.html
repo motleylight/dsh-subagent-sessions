@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="DSH Desktop 第三方插件。在侧栏以子会话的形式展示子智能体，查看完整对话和消息泳道图。">
+<title>子智能体会话树插件 · 功能一览与本地安装指南</title>
+<style>
+@font-face{font-family:SC;src:local("Noto Sans SC"),local("Noto Sans SC Regular");font-weight:100 900}
+@page{size:1200px 2192px;margin:0}
+@page :first{size:1200px 2960px;margin:0}
+#features{height:2960px}
+.quickstart{display:flex;justify-content:space-between;align-items:center;height:160px;margin:0 60px;border-top:1px solid #d5e2f8;padding-bottom:6px}
+.quickstart h3{line-height:1.4;font-weight:720;font-size:29px;letter-spacing:-.4px}
+.quickstart p{font-size:19px;line-height:1.55;margin-top:9px}
+.quickstart .frame{width:458px;flex:none;border-radius:12px}
+:root{--blue:#235ee7;--text:#112648;--soft:#445975;--page:#f2f6fd;--teal:#007f6c;--amber:#b16815}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,section,article{padding:0;margin:0}
+body{font-family:SC,"Microsoft YaHei",sans-serif;color:var(--text);background:#cad7e9;font-size:22px;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-synthesis:none}
+.sheet{position:relative;width:1200px;height:2192px;margin:auto;background:white;overflow:hidden}
+.sheet+.sheet{break-before:page}
+@media screen{.sheet+.sheet{margin-top:36px}}
+img{display:block;height:auto;width:100%}
+h1{letter-spacing:-3px;font-weight:830;font-size:76px;line-height:1.32}
+h2{font-size:33px;line-height:1.3;letter-spacing:-1px;font-weight:750}
+p{line-height:1.65;color:var(--soft)}
+em{color:var(--blue);font-style:normal}
+.header{padding:49px 60px 0;position:relative;height:272px}
+.brand{display:flex;align-items:center;gap:16px;color:var(--blue);font:650 21px/1.2 SC,'Segoe UI',sans-serif;letter-spacing:0.4px}
+.brand svg{width:38px;height:30px}
+.brand .version{font:550 19px/1.3 SC,'Segoe UI',sans-serif;color:#435d80;letter-spacing:0.2px;padding-left:16px;border-left:2px solid #c2d1e6}
+.header h1{margin-top:15px}
+.header p{font-size:24px;font-weight:450;margin-top:7px}
+.hero-art{position:absolute;width:470px;right:11px;top:31px}
+.frame{position:relative;overflow:hidden;border-radius:18px;box-shadow:0 11px 30px #183f7920,0 0 0 1px #1a488616;background:white;margin:0}
+#features h2{display:flex;align-items:baseline;gap:18px;font-size:46px;line-height:1.3;letter-spacing:-1.2px;font-weight:800}
+#features h2 span{font:750 36px/1 "Segoe UI",SC,sans-serif;color:var(--blue);letter-spacing:-1.2px}
+.swim-head{height:100px;display:flex;align-items:center;justify-content:space-between;padding:30px 60px 0}
+.cap p{margin-top:9px;font-size:20px}
+.first{height:590px;background:linear-gradient(105deg,#f1f6ff,#eaf1ff);display:grid;grid-template-columns:296px 1fr;align-items:center;column-gap:86px;padding:0 84px}
+.first .cap p{font-size:21px;line-height:1.68}
+.detail{margin-top:28px;padding-top:23px;border-top:1px solid #d0def5}
+.detail h3{font-size:24px;line-height:1.3;color:#214a93;font-weight:680}
+.second{height:440px;display:grid;grid-template-columns:298px 746px;gap:36px;align-items:center;padding:0 60px}
+.second.individual{height:580px;padding-bottom:12px;border-bottom:1px solid #dfE8f7}
+.second.team{height:500px}
+.team .cap p{font-size:18px;line-height:1.48;margin-top:8px}
+.enable-team{font-size:17px;line-height:1.55;margin:15px 0 11px;color:#273f62;letter-spacing:-.2px}
+.team .switch-help{border-radius:13px}
+.model-menu,.model-switch{position:relative}
+.model-switch{border-top:1px solid #dbe5f5}
+.switch-help .marker{border-width:2px;box-shadow:none;border-radius:7px}
+.menu-target{left:7.3%;width:85.4%;top:50%;height:20%}
+.switch-target{left:74%;width:16.9%;top:20%;height:61%;border-color:#07896d}
+.second .cap h3{font-size:28px;font-weight:730;letter-spacing:-.6px;color:#214a93;line-height:1.35}
+.second.individual .cap p{font-size:20px;line-height:1.65}
+.second .frame{box-shadow:0 10px 32px #274c8311,0 0 0 1.5px #d7e1f1}
+.legend{display:flex;gap:32px;font-size:19px;line-height:24px;font-weight:550}
+.legend span{display:flex;align-items:center;gap:14px;color:#31435d}
+.legend b{position:relative;display:inline-block;width:67px;height:0;color:#21af83;border-top:3px solid currentColor}
+.legend b::before,.legend b::after{position:absolute;content:"";background:currentColor;height:8px;width:8px;top:-5.5px;border-radius:50%}
+.legend b::after{right:-2px;border-radius:0;width:0;height:0;top:-8px;background:none;border-left:12px solid currentColor;border-block:6.5px solid transparent}
+.legend .msg{color:#407bf8}.legend .out{color:#df8c2b;border-top-style:dashed}
+.third{position:relative;height:690px;padding:0 60px;background:linear-gradient(105deg,#f1f6ff,#eaf1ff);color:var(--text)}
+.last-head{display:flex;align-items:center;justify-content:space-between;padding:43px 0 24px;gap:20px}
+.third p{font-size:19px;font-weight:400;line-height:1.65;color:var(--soft)}
+.third .frame{width:958px;margin:auto;border-radius:20px;box-shadow:0 0 0 1px #cedcf4,0 12px 34px #183f791a;background:white}
+#features .header{height:340px;padding-top:46px}
+#features .brand{font-size:20px;gap:13px;letter-spacing:0}
+#features .brand .version{font-size:18px}
+#features .header h1{font-size:80px;letter-spacing:-3.2px;margin-top:18px;line-height:1.27;font-weight:860}
+#features .hero-art{width:421px;top:82px;right:10px}
+#features .header p{font-size:26px;font-weight:470;line-height:1.56;margin-top:13px;color:#30486b}
+#features .header p strong{font-weight:710;color:var(--teal)}
+#features .header p strong:first-child{color:var(--blue)}
+#features .quickstart p{font-size:19px}
+</style>
+<style>
+#install{background:linear-gradient(180deg,#fff 0,#f5f8ff 38%,#edf4fe 75%,#f6faff 100%)}
+#install .header{height:230px}
+#install .brand .version{font-family:SC,"Segoe UI"}
+#install .header h1{font-size:67px;margin-top:12px}
+#install .header p{font-size:22px;margin-top:6px}
+#install .hero-art{width:390px;right:33px;top:20px} .header p,.header .brand,.header h1{position:relative}
+.pathbar{margin:15px 60px 0;padding:20px 25px;display:flex;gap:24px;align-items:center;min-height:92px;border-radius:16px;background:#e6efff}
+.pathbar b{color:var(--blue);font-size:20px;font-weight:650;border-right:2px solid #afc9f4;padding-right:22px}
+code{font:600 22px/1.35 Consolas,monospace;letter-spacing:-.45px;color:#173967}
+.step{margin:42px 60px 0}
+.step h2{display:flex;align-items:center;font-size:31px;gap:17px;line-height:43px}
+.num{font:700 25px/42px "Segoe UI",sans-serif;color:#fff;background:var(--blue);border-radius:13px;align-items:center;width:44px;height:44px;text-align:center;letter-spacing:0}
+.step p{margin-top:10px;font-size:21px;line-height:1.52}
+.step .frame{margin-top:20px;box-shadow:0 8px 21px #183f7912,0 0 0 1px #d8e3f6}
+.marker{position:absolute;border:3px solid var(--blue);border-radius:11px;box-shadow:0 0 0 2px #ffffffbc}
+.cursor{width:36px;height:40px;position:absolute;filter:drop-shadow(0px 2px 3px #1532673a)}
+.n1{left:0.65%;top:54.5%;width:8.4%;height:20.5%}
+.n2{left:84%;top:10%;width:9.6%;height:21%}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin:40px 60px 0}
+.split .step{margin:0}
+.split .step p{min-height:64px}
+.split .frame{border-radius:23px}
+.focus{height:12.7%;bottom:5.1%;left:3.5%;width:93%}
+.enable{left:2.8%;width:94.5%}
+.check{margin-top:44px}
+.check .marker{top:22.5%;left:82.4%;height:13.4%;width:15.6%;border-color:#05916b;border-width:3px}
+.check .frame{margin-top:20px}
+.bottom{position:absolute;bottom:0;left:0;right:0;height:274px;padding:31px 60px 24px;background:#e5efff;color:var(--text)}
+.verify{display:flex;justify-content:space-between;gap:18px;align-items:center}
+.verify h2{font-size:28px;margin-bottom:10px}
+.verify p{color:var(--soft);font-size:20px;line-height:1.6}
+.verify .frame{flex:0 0 469px;border-radius:12px}
+.note{margin-top:24px;padding-top:17px;border-top:1px solid #c7d8f0;font-size:17px;color:var(--soft);display:flex;justify-content:space-between}
+.note b{color:var(--text);font-weight:550}
+</style>
+<style>
+body{font-family:SC,"PingFang SC","Microsoft YaHei",sans-serif;background:#eef3fa}
+.actions{display:flex;align-items:center;gap:12px;position:absolute;right:60px;bottom:38px}
+.actions a,dialog button{border-radius:10px;background:#edf3ff;color:#174ebe;padding:11px 20px;line-height:1.4;font:600 17px/1.4 SC,"Microsoft YaHei",sans-serif;text-decoration:none;border:0;cursor:pointer}
+.actions .download{background:var(--blue);color:white}
+.actions a:hover,dialog button:hover{background:#dce8ff}
+.actions .download:hover{background:#144cd1}
+:focus-visible{outline:3px solid #1856da;outline-offset:4px}
+.frame[role=button]{cursor:zoom-in}
+dialog{color:inherit;max-width:96vw;max-height:94dvh;width:max-content;border:none;border-radius:16px;box-shadow:0 12px 64px #12284830;padding:0}
+dialog::backdrop{background:rgba(39,61,98,.44)}
+dialog[open]{display:flex;flex-direction:column}
+dialog header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;font-weight:600;font-size:16px}
+dialog button{font-size:15px;padding:8px 15px}
+#view{overflow:auto;overscroll-behavior:contain;background:white}
+#view .frame{border-radius:0;box-shadow:none}
+#view.original .frame{width:var(--photo);max-width:none}
+#view:not(.original) .frame{width:min(var(--photo),94vw,var(--fit-height))}
+html:has(dialog[open]){overflow:hidden}
+@media print{.actions,dialog{display:none}}
+@media screen{
+  .sheet+.sheet{margin-top:0}
+  #features .hero-art{top:46px}
+}
+@media screen and (min-width:901px) and (max-width:1200px){
+  .sheet{zoom:var(--scale,1)}
+}
+@media screen and (max-width:900px){
+  :root{--gutter:clamp(18px,5vw,42px)}
+  body{font-size:17px}
+  .sheet,#features,#install{width:100%;height:auto}
+  #features .header,#install .header{display:flex;flex-direction:column;height:auto;padding:26px var(--gutter)}
+  #features .brand,#install .brand{font-size:15px;gap:6px 9px;letter-spacing:0;flex-wrap:wrap}
+  .brand svg{width:26px;height:21px}
+  #features .brand .version,#install .brand .version{font-size:14px;letter-spacing:0;border:0;padding:0;flex-basis:100%}
+  #features .header h1,#install .header h1{font-size:clamp(30px,9.35vw,60px);letter-spacing:-.045em;margin-top:20px}
+  #features .header p,#install .header p{font-size:clamp(16px,4.65vw,23px);margin-top:9px}
+  #features .hero-art{position:static;order:1;width:min(68vw,278px);margin:8px auto}
+  #install .hero-art{display:none}
+  .actions{order:2;position:static;justify-content:center;gap:10px}
+  .actions a{font-size:16px;padding:11px clamp(10px,4vw,24px)}
+  .first,.second,.second.individual,.second.team,.third,.bottom,.swim-head,.quickstart{height:auto;padding:30px var(--gutter)}
+  .first,.second,.split{grid-template-columns:minmax(0,1fr);gap:22px}
+  .first .frame{order:1;justify-self:center;width:min(100%,296px)}
+  #features h2{font-size:clamp(27px,7vw,38px);gap:12px}
+  #features h2 span{font-size:24px}
+  .detail{margin-top:16px;padding-top:16px}
+  .detail h3,.second .cap h3,.quickstart h3,.verify h2{font-size:clamp(19px,5.4vw,25px)}
+  .sheet section p,.first .cap p,.second.individual .cap p,.second.team .cap p,#features .quickstart p,.verify p,.enable-team,.step p{font-size:17px;line-height:1.65}
+  .sheet :is(section,footer) br{display:none}
+  .swim-head,.last-head,.quickstart,.verify,.note,.pathbar{flex-direction:column;align-items:flex-start;gap:14px}
+  .swim-head{padding-bottom:0}
+  .legend,.legend span{flex-wrap:wrap;gap:8px 15px;font-size:14px}
+  .legend span{gap:8px}
+  .legend b{width:clamp(20px,5vw,40px);border-top-width:2px}
+  .legend b::before{height:6px;width:6px;top:-4px}
+  .legend b::after{border-left-width:8px;border-block-width:5px;top:-6px}
+  .switch-help{width:min(100%,298px)}
+  .quickstart{margin:0 var(--gutter);padding-inline:0}
+  .quickstart .frame,.verify .frame{width:min(100%,460px);flex:auto;align-self:center}
+  .last-head{padding:0 0 16px}
+  .third .frame,.step .frame{width:100%;border-radius:10px}
+  .bottom{position:static;margin-top:30px}
+  .note{margin-top:18px;gap:5px;font-size:15px}
+  .pathbar{margin:0 var(--gutter);padding:14px 16px;gap:6px}
+  .pathbar b{font-size:16px;border:0}
+  code{font-size:16px;overflow-wrap:anywhere;max-width:100%}
+  .step,.split{margin:28px var(--gutter) 0}
+  .step h2{font-size:clamp(19px,5.6vw,26px);line-height:1.4;gap:10px;letter-spacing:-.6px}
+  .step .num{font-size:18px;line-height:32px;flex:none;width:32px;height:32px;border-radius:9px}
+  .step .frame{margin-top:14px}
+  .split .step p{min-height:0}
+  .split .frame{max-width:524px;margin-inline:auto}
+  .sheet .marker,.sheet .check .marker{border-width:2px;border-radius:6px;box-shadow:none}
+  .sheet .cursor{transform-origin:top left;transform:scale(.65)}
+}
+@media screen and (max-width:370px){
+  .legend{column-gap:9px}
+  .legend span{font-size:13px;gap:5px}
+  .legend b{width:13px}
+  #features .header p{font-size:15px}
+}
+</style><body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="logo" viewBox="0 0 38 30"><path d="M19 6V15M6 21V17Q6 15 9 15H29Q32 15 32 17V21" fill="none" stroke="#2666e8" stroke-width="3.4"/><rect x="13" y="0" width="12" height="11" rx="3.7" fill="#2666e8"/><rect x="0" y="19" width="12" height="11" rx="3.7" fill="#10b38b"/><rect x="26" y="19" width="12" height="11" rx="3.7" fill="#2666e8"/></symbol>
+<symbol id="pointer" viewBox="0 0 35 38"><path d="M4 2L31 19L20 21L27 33L20 36L13 24L4 32Z" stroke="white" stroke-width="2.8" stroke-linejoin="round" fill="#2262e8"/></symbol>
+</defs></svg>
+<article id="features" class="sheet">
+<header class="header"><img class="hero-art" src="assets/cover.png" width="1859" height="846" alt=""><div class="brand"><svg><use href="#logo"/></svg>DSH Desktop 第三方插件 v0.6.3<span class="version">Windows x64 · DSH Desktop 0.3.0 起</span></div>
+<h1>子智能体会话树<em>插件</em></h1>
+<p>在侧栏以<strong>子会话</strong>的形式展示子智能体。<br>执行过程更透明，<strong>可查看、可交互</strong>。</p>
+<nav class="actions" aria-label="插件安装"><a class="download" href="https://github.com/motleylight/dsh-subagent-sessions/releases/download/v0.6.3/dsh-local-subagent-tree-0.6.3.tgz" download="dsh-local-subagent-tree-0.6.3.tgz">下载插件 .tgz</a><a href="#install">安装指南</a></nav></header>
+<section class="first">
+<figure class="frame"><img src="assets/sidebar-two.png" width="558" height="974" alt="侧栏展开两个主会话并选中一个子智能体"><svg class="cursor" style="left:82%;top:45.8%;width:30px;height:34px"><use href="#pointer"/></svg></figure>
+<div class="cap"><h2><span>01</span>侧栏会话列表</h2>
+<p>展开主会话，就能看到它调用的子智能体。</p>
+<div class="detail"><h3>查看执行过程</h3>
+<p>选中一个子智能体，主窗口就会显示它的完整对话，<br>包括调用过哪些工具、执行到了哪一步。</p></div>
+<div class="detail"><h3>和子智能体对话</h3>
+<p>你可以直接向它提问，或补充任务要求。<br>标有「只读」的一次性任务只能查看。</p></div></div>
+</section>
+<section class="swimlanes">
+<div class="swim-head"><h2><span>02</span>消息泳道图</h2><div class="legend"><span><b></b>任务委派</span><span><b class="msg"></b>智能体消息</span><span><b class="out"></b>任务结果</span></div></div>
+<div class="second individual">
+<div class="cap"><h3>子智能体模式</h3>
+<p>每个智能体占一列，时间从上<br>往下排列。沿着箭头可以看到<br>任务分给了谁、何时返回结果。</p>
+</div>
+<figure class="frame"><img src="assets/subagents.png" width="1984" height="1372" alt="主智能体和 6 个子智能体的消息泳道图"></figure>
+</div>
+<div class="second team">
+<div class="cap"><h3>智能体团队模式</h3>
+<p>智能体团队是 DSH 自带的功能。<br>成员通过共享任务板分工协作。</p>
+<div class="enable-team">在主会话输入框右下角点击模型名，<br>选择「智能体团队协作」并打开开关。</div>
+<figure class="frame switch-help">
+<div class="model-menu"><img src="assets/team-menu.png" width="548" height="338" alt="点击主会话的模型名，选择菜单中的智能体团队协作"><i class="marker menu-target"></i><svg class="cursor" style="left:89%;top:87%;width:22px;height:25px"><use href="#pointer"/></svg></div>
+<div class="model-switch"><img src="assets/team-row.png" width="548" height="98" alt="开启智能体团队协作，右侧开关滑向右方"><i class="marker switch-target"></i></div>
+</figure>
+</div>
+<figure class="frame"><img src="assets/team-wide.png" width="1788" height="892" alt="团队成员之间的两条蓝色消息连线"><svg class="cursor" style="left:66%;top:72.6%;width:30px;height:33px"><use href="#pointer"/></svg></figure>
+</div>
+<div class="quickstart">
+<div><h3>点击标题栏的<em>「关系图」</em>打开泳道图</h3>
+<p>新会话默认没有入口。实际调用过子智能体后，主会话和<br>子智能体的标题栏都会显示入口。智能体团队模式下也一样。</p></div>
+<figure class="frame"><img src="assets/relation.png" width="800" height="144" alt="会话标题栏中的关系图按钮"><i class="marker" style="left:68.4%;top:9%;width:21%;height:51%"></i><svg class="cursor" style="left:85%;top:45%;width:30px;height:34px"><use href="#pointer"/></svg></figure>
+</div>
+</section>
+<section class="third">
+<div class="last-head">
+<h2><span>03</span>消息详情</h2>
+<p>点击泳道图中的连线，就能查看智能体之间的交互。<br>右侧显示全文，也可以跳回收发双方的对话查看上下文。</p></div>
+<figure class="frame"><img src="assets/team-light.png" width="2084" height="1074" alt="评审回复正文、收发双方和会话跳转按钮"></figure>
+</section>
+</article>
+<article id="install" class="sheet">
+<header class="header"><img class="hero-art" src="assets/cover.png" width="1859" height="846" alt=""><div class="brand"><svg><use href="#logo"/></svg>子智能体会话树插件 v0.6.3<span class="version">DSH Desktop 0.3.0 起 · Windows x64</span></div>
+<h1>本地安装<em>指南</em></h1>
+<p>将 .tgz 文件保存到固定目录，无需解压。复制文件路径。</p>
+</header>
+<div class="pathbar"><b>Windows 路径示例</b><code>D:\DSH-Plugins\dsh-local-subagent-tree-0.6.3.tgz</code></div>
+<section class="step"><h2><span class="num">1</span>从左侧栏进入「插件」</h2>
+<p>以下以 0.3.0-rc.4 为例。点击右上角的「＋ 添加插件」。</p>
+<figure class="frame"><img src="assets/entry-full.png" width="2240" height="430" alt="插件页的侧栏入口和右上角添加插件按钮"><i class="marker n1"></i><i class="marker n2"></i>
+<svg class="cursor" style="left:91.2%;top:23%"><use href="#pointer"/></svg></figure></section>
+<div class="split">
+<section class="step"><h2><span class="num">2</span>粘贴路径，点击「安装」</h2>
+<p>粘贴实际路径，去掉两端的引号，保留 .tgz 后缀。<br>确认插件来源可信后再安装。</p>
+<figure class="frame"><img src="assets/install.png" width="1120" height="772" alt="已填入本地 .tgz 路径的添加插件弹窗"><i class="marker focus"></i><svg class="cursor" style="left:74%;top:87%"><use href="#pointer"/></svg></figure>
+</section>
+<section class="step"><h2><span class="num">3</span>点击「立即启用」</h2>
+<p>看到「已安装」后，核对版本为 0.6.3。<br>点底部按钮启用插件。</p>
+<figure class="frame"><img src="assets/enable.png" width="1120" height="772" alt="安装完成弹窗和立即启用按钮"><i class="marker focus enable"></i><svg class="cursor" style="left:74%;top:87%"><use href="#pointer"/></svg></figure>
+</section>
+</div>
+<section class="step check"><h2><span class="num">4</span>确认插件已运行</h2>
+<p>在「已安装插件」中打开「子智能体会话树」，查看「包含的组件」下的「运行中」标记。</p>
+<figure class="frame"><img src="assets/running.png" width="1600" height="716" alt="插件详情页显示子智能体会话树运行中，版本 0.6.3"><i class="marker"></i></figure>
+</section>
+<footer class="bottom"><div class="verify">
+<div><h2>什么时候能看到「关系图」？</h2><p>新会话默认没有入口。无论是否使用智能体团队，<br>只有实际调用过子智能体，才能从主会话或<br>子智能体的标题栏打开「关系图」。</p></div>
+<figure class="frame"><img src="assets/relation.png" width="800" height="144" alt="会话标题右侧的关系图按钮"><i class="marker" style="left:68.4%;top:9%;width:21%;height:51%"></i></figure>
+</div><div class="note"><span>如提示重启，请完全退出 DSH 后重新打开。</span><b>请保留原路径下的 .tgz 文件。</b><a href="https://github.com/motleylight/dsh-subagent-sessions" style="color:var(--blue)">GitHub 源码</a></div></footer>
+</article><dialog aria-label="截图预览"><header><button type="button" id="zoom">原始大小</button><button type="button" id="dismiss">关闭</button></header><div id="view" tabindex="0"></div></dialog>
+<script>
+const preview = document.querySelector('dialog')
+const view = document.querySelector('#view')
+const zoom = document.querySelector('#zoom')
+const closeButton = document.querySelector('#dismiss')
+
+function resize() {
+  document.documentElement.style.setProperty('--scale', document.documentElement.clientWidth / 1200)
+}
+
+resize()
+window.addEventListener('resize', resize)
+function openImage(figure) {
+  const copy = figure.cloneNode(true)
+  copy.removeAttribute('role')
+  copy.removeAttribute('tabindex')
+  copy.removeAttribute('aria-label')
+  const width = figure.querySelector('img').naturalWidth
+  const ratio = figure.offsetWidth / figure.offsetHeight
+  view.style.setProperty('--photo', width + 'px')
+  view.style.setProperty('--fit-height', 'calc((92dvh - 64px) * ' + ratio + ')')
+  view.replaceChildren(copy)
+  view.classList.remove('original')
+  zoom.textContent = '原始大小'
+  preview.showModal()
+  closeButton.focus({preventScroll:true})
+}
+for (const figure of document.querySelectorAll('.sheet figure')) {
+  figure.tabIndex = 0
+  figure.setAttribute('role', 'button')
+  figure.setAttribute('aria-label', '放大查看' + figure.querySelector('img').alt)
+  figure.addEventListener('click', () => openImage(figure))
+  figure.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      openImage(figure)
+    }
+  })
+}
+zoom.onclick = () => {
+  zoom.textContent = view.classList.toggle('original') ? '适应窗口' : '原始大小'
+  view.scrollTo(0, 0)
+}
+closeButton.onclick = () => preview.close()
+preview.onclick = event => {
+  if (event.target === preview) preview.close()
+}
+preview.onclose = () => view.replaceChildren()
+</script></body></html>

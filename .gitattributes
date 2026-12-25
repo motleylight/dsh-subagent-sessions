@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+# Preserve mixed line endings in the two verbatim inputs to the v0.6.3 archive.
+src/topology.css -text whitespace=cr-at-eol
+bundle/README.md -text whitespace=cr-at-eol
+index.js -diff
+client.js -diff

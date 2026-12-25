@@ -1,0 +1,43 @@
+{
+  "name": "dsh-local-subagent-tree",
+  "version": "0.6.3",
+  "description": "Show subagents as subsessions in the DSH Desktop sidebar.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "LICENSE.zod.txt",
+    "README.md",
+    "LICENSE.markdown.txt"
+  ],
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/*.test.js",
+    "test:ui": "node tests/live.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.1",
+    "micromark": "4.0.2",
+    "micromark-extension-gfm": "3.0.0",
+    "zod": "4.6.6"
+  }
+}
