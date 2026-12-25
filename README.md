@@ -42,4 +42,16 @@
 
 ## 开发
 
-使用 Node.js 24，依次运行 `npm ci`、`npm run build`、`npm test`。在 Windows 上使用 PowerShell 7 运行 `./bundle/pack.ps1` 生成本地安装包。源码、真实会话回归方法和升级检查见[开发说明](DEVELOPMENT.md)。第三方依赖的许可声明随安装包分发，见 [Zod](LICENSE.zod.txt) 和 [Markdown 解析依赖](LICENSE.markdown.txt)。
+使用 Node.js 24，依次运行 `npm ci`、`npm run build`、`npm test`。在 Windows 上使用 PowerShell 7 运行 `./bundle/pack.ps1` 生成本地安装包。源码、真实会话回归方法和升级检查见[开发说明](DEVELOPMENT.md)。
+
+## 许可证与依赖
+
+插件代码采用 [MIT 许可证](LICENSE)，包括 v0.6.3。DSH 和第三方依赖保留各自的许可声明。
+
+| 依赖 | 用途 |
+| --- | --- |
+| [Zod Mini 4.6.6](LICENSE.zod.txt) | 在 DSH 的宿主进程中校验会话索引数据。 |
+| [micromark 4.0.2 和 micromark-extension-gfm 3.0.0](LICENSE.markdown.txt) | 识别 Markdown 图片标记，保留代码块和行内代码中的原文。 |
+| esbuild 0.28.1 | 只在开发时打包客户端和宿主入口。 |
+
+安装包随附 Zod 和 Markdown 解析依赖的 MIT 声明。React、React DOM、对话界面和 Markdown 渲染组件由 DSH 提供。使用已打包的插件无需另装这些依赖。

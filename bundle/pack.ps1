@@ -3,14 +3,14 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 
 $manifest = Get-Content -LiteralPath (Join-Path $root 'package.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-foreach ($field in 'private','scripts','devDependencies') { $manifest.PSObject.Properties.Remove($field) }
+foreach ($field in 'scripts','devDependencies') { $manifest.PSObject.Properties.Remove($field) }
 $filename = "$($manifest.name)-$($manifest.version).tgz"
 $target = Join-Path $root $filename
 if (Test-Path -LiteralPath $target) { throw "Refusing to overwrite $target" }
 $stage = Join-Path ([IO.Path]::GetTempPath()) ('dsh-bundle-' + [guid]::NewGuid().ToString('N'))
 [void][IO.Directory]::CreateDirectory((Join-Path $stage 'locale'))
 [IO.File]::WriteAllText((Join-Path $stage 'package.json'), ($manifest | ConvertTo-Json -Depth 10) + "`n", [Text.UTF8Encoding]::new($false))
-foreach ($name in 'index.js','client.js','LICENSE.zod.txt','LICENSE.markdown.txt','cordis.patch.yml','locale\zh.json','locale\en.json') {
+foreach ($name in 'index.js','client.js','LICENSE','LICENSE.zod.txt','LICENSE.markdown.txt','cordis.patch.yml','locale\zh.json','locale\en.json') {
     [IO.File]::Copy((Join-Path $root $name),(Join-Path $stage $name))
 }
 [IO.File]::Copy((Join-Path $PSScriptRoot 'README.md'),(Join-Path $stage 'README.md'))

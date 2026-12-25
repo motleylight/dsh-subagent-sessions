@@ -2,6 +2,16 @@
   "name": "dsh-local-subagent-tree",
   "version": "0.6.3",
   "description": "Show subagents as subsessions in the DSH Desktop sidebar.",
+  "license": "MIT",
+  "author": "motleylight",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/motleylight/dsh-subagent-sessions.git"
+  },
+  "homepage": "https://motleylight.github.io/dsh-subagent-sessions/",
+  "engines": {
+    "dsh": ">=0.3.0-alpha.1"
+  },
   "type": "module",
   "main": "./index.js",
   "exports": {
@@ -24,11 +34,11 @@
     "client.js",
     "cordis.patch.yml",
     "locale/*.json",
+    "LICENSE",
     "LICENSE.zod.txt",
     "README.md",
     "LICENSE.markdown.txt"
   ],
-  "private": true,
   "scripts": {
     "build": "node build.mjs",
     "test": "node --test tests/*.test.js",
