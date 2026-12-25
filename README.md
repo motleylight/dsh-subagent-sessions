@@ -17,6 +17,14 @@
 https://motleylight.github.io/dsh-subagent-sessions/index.json
 ```
 
+也可以用 Git 仓库添加同一个索引。两种方式任选一种。
+
+| 字段 | 填写内容 |
+| --- | --- |
+| 源地址 | `https://github.com/motleylight/dsh-subagent-sessions` |
+| 索引文件路径 | `docs/index.json` |
+| Git 引用 | 留空，使用默认分支 |
+
 这是作者维护的单插件索引。安装时需要能够访问 GitHub。已经通过本地安装包启用的同版本插件无需重装。DSH 的[插件索引指南](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/plugin-market.zh.md)介绍了如何管理第三方索引源。
 
 ## 在侧栏查看执行过程
