@@ -2,9 +2,22 @@
 
 **在侧栏以子会话的形式展示子智能体。执行过程更透明，可查看、可交互。**
 
-[下载 v0.6.3 安装包](https://github.com/motleylight/dsh-subagent-sessions/releases/download/v0.6.3/dsh-local-subagent-tree-0.6.3.tgz) · [功能演示](https://motleylight.github.io/dsh-subagent-sessions/) · [图解安装](https://motleylight.github.io/dsh-subagent-sessions/#install) · [版本兼容性](COMPATIBILITY.md)
+[下载 v0.6.3 安装包](https://github.com/motleylight/dsh-subagent-sessions/releases/download/v0.6.3/dsh-local-subagent-tree-0.6.3.tgz) · [功能演示](https://motleylight.github.io/dsh-subagent-sessions/) · [从「发现」安装](#从-dsh-的发现页安装) · [图解安装](https://motleylight.github.io/dsh-subagent-sessions/#install) · [版本兼容性](COMPATIBILITY.md)
 
 这是为 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 开发的第三方插件。适用于 Windows x64 上的 DSH Desktop 0.3.0 系列起的版本。0.3.0 之前的版本不支持。
+
+## 从 DSH 的「发现」页安装
+
+1. 打开「插件」，找到「实验性插件」，开启「自定义插件索引」。
+2. 进入「发现」，点击「添加索引源」。如果已有其他来源，可从左上角的来源菜单进入「管理索引源」。
+3. 在「源地址」中粘贴下面的地址，点击「添加」。
+4. 找到「子智能体会话树」，点击「安装」。确认来源为 `motleylight/dsh-subagent-sessions`，安装完成后点击「立即启用」。
+
+```text
+https://motleylight.github.io/dsh-subagent-sessions/index.json
+```
+
+这是作者维护的单插件索引。安装时需要能够访问 GitHub。已经通过本地安装包启用的同版本插件无需重装。DSH 的[插件索引指南](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/plugin-market.zh.md)介绍了如何管理第三方索引源。
 
 ## 在侧栏查看执行过程
 

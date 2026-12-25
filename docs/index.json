@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "title": {
+    "zh": "子智能体会话树 · motleylight",
+    "en": "Subagents as subsessions · motleylight"
+  },
+  "plugins": [
+    {
+      "name": "dsh-local-subagent-tree",
+      "title": {
+        "zh": "子智能体会话树",
+        "en": "Subagents as subsessions"
+      },
+      "description": {
+        "zh": "在左侧栏将子智能体显示为子会话，点击打开原对话。用泳道图查看任务委派、消息和任务结果。",
+        "en": "Open subagents as subsessions from the sidebar. Follow delegations, messages and task results in swimlanes."
+      },
+      "author": "motleylight",
+      "homepage": "https://motleylight.github.io/dsh-subagent-sessions/",
+      "icon": "assets/tree.svg",
+      "repository": {
+        "url": "https://github.com/motleylight/dsh-subagent-sessions"
+      },
+      "versions": [
+        {
+          "version": "0.6.3",
+          "publishTimestamp": 1798178472,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/motleylight/dsh-subagent-sessions",
+            "commit": "5a6f6dd7a92497faa148c676bccdec38dc1e34ac"
+          },
+          "engines": {
+            "dsh": ">=0.3.0-alpha.1"
+          }
+        }
+      ]
+    }
+  ]
+}
